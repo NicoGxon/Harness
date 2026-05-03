@@ -29,10 +29,14 @@ El código está organizado siguiendo un layout `src/` estándar para facilitar 
 ```text
 harness/
 ├── pyproject.toml           # Configuración del proyecto y dependencias (hatchling + uv)
+├── main.py                  # Archivo de entrada para desarrollo local
 ├── tests/                   # Suite de tests con pytest
+│   ├── test_cli.py          # Tests de la interfaz de consola
+│   └── ...                  # Tests de dominio
 └── src/
     └── harness/
-        ├── __init__.py
+        ├── __init__.py      # Expone la versión de la herramienta
+        ├── __main__.py      # Permite la ejecución del paquete como módulo
         ├── cli/             # Capa de presentación (Typer + Rich)
         │   ├── app.py       # Punto de entrada de la CLI
         │   └── consola.py   # Helpers para output visual
@@ -57,7 +61,11 @@ El proyecto está diseñado bajo una **Arquitectura Limpia**, separando las resp
 
 ## Uso de la CLI
 
-Una vez instalado, podés ejecutar la CLI mediante `uv run harness`.
+Una vez instalado, podés ejecutar la CLI mediante `uv run harness` o como módulo usando `python -m harness`. Para desarrollo rápido, podés ejecutar `python main.py`.
+
+### Comandos Generales
+- `harness --version` o `-v`: Muestra la versión actual de la herramienta.
+- `harness --help`: Muestra la ayuda global.
 
 ### Inicializar un nuevo proyecto
 
@@ -69,7 +77,7 @@ uv run harness init nombre-del-agente
 
 Opciones:
 - `--destino /ruta` o `-d /ruta`: Cambia el directorio donde se generará la carpeta. (Por defecto `./`).
-- `--plantilla nombre` o `-p nombre`: Permite elegir otra plantilla. (Por defecto `base`).
+- `--plantilla nombre` o `-p nombre`: Permite elegir otra plantilla. (Por defecto `Predeterminada`).
 - `--forzar` o `-f`: Sobreescribe los archivos en el destino si la carpeta ya contiene datos.
 
 ### Consultar Plantillas
@@ -83,7 +91,7 @@ uv run harness plantillas
 Si querés ver el detalle de qué directorios y archivos crea una plantilla en particular:
 
 ```bash
-uv run harness info base
+uv run harness info Predeterminada
 ```
 
 ## ¿Cómo añadir nuevas plantillas?
