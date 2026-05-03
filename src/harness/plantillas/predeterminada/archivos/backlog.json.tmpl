@@ -1,0 +1,29 @@
+{
+  "project": "$nombre_proyecto",
+  "description": "$descripcion",
+  "rules": {
+    "feature_gate": true,
+    "requiered_tests_to_done": true,
+    "one_feature_at_a_time": "No podes trabajar en mas de una feature a la vez.",
+    "valid_statuses": [
+      "pending",
+      "in_progress",
+      "review",
+      "done"
+    ]
+  },
+  "features": [
+    {
+      "id": 1,
+      "name": "init_project",
+      "title": "Estructura Base del Proyecto",
+      "description": "Configuración inicial del sistema de $nombre_proyecto.",
+      "acceptance": [
+        "Definir funcionalidades y especificaciones tecnicas",
+        "Redactar el README.md"
+      ],
+      "status": "pending",
+      "context_file": ".memoria/features/01_init.md"
+    }
+  ]
+}
