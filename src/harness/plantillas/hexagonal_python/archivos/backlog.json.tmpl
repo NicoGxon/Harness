@@ -1,0 +1,32 @@
+{
+  "project": "$nombre_proyecto",
+  "description": "$descripcion",
+  "rules": {
+    "feature_gate": true,
+    "requiered_tests_before_code": true,
+    "tdd_enforced": "Los tests deben existir y ser aprobados por el usuario ANTES de que el Coder escriba una sola línea de app/.",
+    "one_feature_at_a_time": "No podés trabajar en más de una feature a la vez.",
+    "max_iteraciones_por_agente": 8,
+    "valid_statuses": [
+      "pending",
+      "in_progress",
+      "done"
+    ]
+  },
+  "features": [
+    {
+      "id": 1,
+      "name": "init_project",
+      "title": "Estructura Base del Proyecto",
+      "description": "Configuración inicial del sistema de $nombre_proyecto con arquitectura hexagonal.",
+      "acceptance": [
+        "Definir funcionalidades y especificaciones técnicas",
+        "Redactar el README.md con descripción del dominio",
+        "Crear estructura de carpetas de arquitectura hexagonal",
+        "Definir puertos e interfaces del dominio principal"
+      ],
+      "status": "pending",
+      "context_file": ".memoria/features/01_init.md",
+    }
+  ]
+}

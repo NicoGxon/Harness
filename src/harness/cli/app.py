@@ -6,6 +6,7 @@ from typing import Annotated
 
 import typer
 
+import harness.plantillas.hexagonal_python.definicion  # noqa: F401
 import harness.plantillas.predeterminada.definicion  # noqa: F401
 
 # Importar versión y dependencias de plantillas
@@ -156,7 +157,9 @@ def info(
         mostrar_error(str(error))
         return
 
-    consola.print(f"[bold blue]Plantilla:[/bold blue] [bold cyan]{p.nombre}[/bold cyan]\n")
+    consola.print(
+        f"[bold blue]Plantilla:[/bold blue] [bold cyan]{p.nombre}[/bold cyan]\n"
+    )
     consola.print(f"  {p.descripcion}\n")
 
     consola.print("[bold blue]Directorios que crea:[/bold blue]")
