@@ -22,7 +22,17 @@
 | `docs/`                      | Arquitectura, convenciones y verificación                 | Antes de implementar / verificar |
 | `.opencode/tools/`           | Definición de herramientas personalizadas                 | Para entender qué podés hacer |
 
-## 3. Herramientas del Proyecto (Tools)
+## 3. Coreografía de Agentes (Flujo de Trabajo)
+
+> ⚠️ **REGLA FUNDAMENTAL**: La calidad del proyecto recae en el trabajo en equipo de estos tres agentes. Cada uno tiene una responsabilidad clara e innegociable.
+
+| Agente | Rol | Acceso principal |
+|--------|-----|--------|
+| `@leader` | Orquesta la sesión, selecciona tareas del backlog, diseña la arquitectura de la feature y el plan de implementación. | Todos (principalmente `.memoria/` y `docs/`) |
+| `@implementer` | Escribe código de producción en `app/` y crea los tests en `tests/` siguiendo las pautas del Leader. | `app/` y `tests/` |
+| `@review` | Audita que el código sea correcto, que cumpla la arquitectura y apruebe las pruebas. Si hay un error, rechaza la tarea. | `app/`, `tests/` y reporte |
+
+## 4. Herramientas del Proyecto (Tools)
 
 Utiliza estas herramientas en lugar de manipular archivos JSON o ejecutar scripts de bash manualmente:
 
@@ -35,7 +45,7 @@ Utiliza estas herramientas en lugar de manipular archivos JSON o ejecutar script
 | `check()` | Ninguno | Valida sintaxis Python e integridad general (OBLIGATORIO). |
 | `historico()` | `id`, `tarea`, `detalle`, `archivo`, `estado` | Guarda el registro inmutable de tu avance. |
 
-## 4. Cómo elegir y ejecutar una tarea
+## 5. Cómo elegir y ejecutar una tarea
 
 ```
 1. get_pending() -> Elige el ID más bajo disponible.
@@ -45,7 +55,7 @@ Utiliza estas herramientas en lugar de manipular archivos JSON o ejecutar script
 5. check() -> Verifica que todo esté perfecto.
 ```
 
-## 5. Cierre de sesión (lifecycle)
+## 6. Cierre de sesión (lifecycle)
 
 Antes de terminar, debés cumplir este orden:
 
@@ -56,7 +66,7 @@ Antes de terminar, debés cumplir este orden:
 3. Actualiza `.memoria/ESTADO_GLOBAL.md` con el resumen del turno.
 4. Limpia archivos temporales y `print()` de debug.
 
-## 6. Si te bloqueas
+## 7. Si te bloqueas
 
 - Relee la sección relevante de `docs/`.
 - Si la herramienta no hace lo que esperas, **no inventes un workaround**:
