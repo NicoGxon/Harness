@@ -13,8 +13,8 @@ Está desarrollado bajo los principios de Clean Architecture y utiliza Typer par
 
 1. Clona el repositorio:
    ```bash
-   git clone <URL_DEL_REPOSITORIO>
-   cd harness
+   git clone https://github.com/NicoGxon/Harness.git
+   cd Harness
    ```
 
 2. Instala las dependencias y el proyecto en modo desarrollo usando `uv`:
@@ -27,7 +27,7 @@ Está desarrollado bajo los principios de Clean Architecture y utiliza Typer par
 El código está organizado siguiendo un layout `src/` estándar para facilitar el empaquetado y aislamiento:
 
 ```text
-harness/
+Harness/
 ├── pyproject.toml           # Configuración del proyecto y dependencias (hatchling + uv)
 ├── main.py                  # Archivo de entrada para desarrollo local
 ├── tests/                   # Suite de tests con pytest
